@@ -1,8 +1,8 @@
 # AGENTS.md — MemoApp の AI 共通指示書
 
 ## プロジェクト概要
-- TODO ( 要確認 ) どんなアプリか ( 1〜2行 )
-- TODO ( 要確認 ) このプロジェクトの目的
+- シンプルなメモアプリ。テキストのメモを作る・見る・直す・消すことができ、メモを一覧で見られる
+- テキストのメモの基本的な CRUD ( 作成・表示・編集・削除 ) と一覧表示を、シンプルな操作で使えるようにする
 - パッケージは `com.example.memoapp`
 - 使う技術：Kotlin / Jetpack Compose + Material3・Room・Navigation Compose・ViewModel + StateFlow・手書きの DI。理由は [docs/work/adr/T001_tech-stack.md](docs/work/adr/T001_tech-stack.md)。Room と Navigation Compose は、使う機能を作るときに足す ( はじめは依存に入っていない )
 - 今の版は書類に写さず、元のファイルを見る。SDK ( minSdk・targetSdk ) は `app/build.gradle.kts`、ライブラリは `gradle/libs.versions.toml`。版はこの2つだけで管理する
