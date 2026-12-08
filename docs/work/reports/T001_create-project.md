@@ -27,4 +27,5 @@
 
 ## できたこと
 - テンプレートから MemoApp のプロジェクトを作り、クラウドで `bash scripts/check.sh` が通る状態にした
-- `AGENTS.md` の「プロジェクト概要」と、`docs/app/requirements/spec.md` の目的・データ・機能 ( F1〜F4 ) の案を書いた。残りは `TODO ( 要確認 )` で残している
+- `AGENTS.md` の「プロジェクト概要」を書いた
+- T002 の範囲を先に書いた：`docs/app/requirements/spec.md` の目的・対象・データ・機能 ( F1〜F4 ) を書いた。「範囲外」は `TODO ( 要確認 )` で残している
