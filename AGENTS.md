@@ -2,7 +2,7 @@
 
 ## プロジェクト概要
 - どんなアプリか：テキストのメモを作る・見る・直す・消すことができ、一覧で見返せるシンプルなメモアプリ
-- 目的：機能をメモの基本の操作に絞り、開発者本人が Android 10 以降の端末で迷わず使えるようにする
+- 目的：機能をメモの基本の操作に絞り、利用者が Android 10 以降の端末で迷わず使えるようにする
 - パッケージは `com.example.memoapp`
 - 使う技術：Kotlin / Jetpack Compose + Material3・Room・Navigation Compose・ViewModel + StateFlow・手書きの DI。理由は [docs/work/adr/T001_tech-stack.md](docs/work/adr/T001_tech-stack.md)。Room と Navigation Compose は、使う機能を作るときに足す ( はじめは依存に入っていない )
 - 今の版は書類に写さず、元のファイルを見る。SDK ( minSdk・targetSdk ) は `app/build.gradle.kts`、ライブラリは `gradle/libs.versions.toml`。版はこの2つだけで管理する
