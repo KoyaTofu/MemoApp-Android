@@ -43,7 +43,7 @@
   | `docs/app/requirements/overview.md` | 冒頭の「誰のため・何のためかは concept.md にある」 | `spec.md` の「目的」「対象」へのリンクにする |
   | `docs/guide/write-rules/app/requirements/overview.md` | 冒頭の行の「`concept.md` にあること ( リンク )」と、図の行の「目的と利用者 ( `concept.md` に書く )」 | どちらも `spec.md` の「目的」「対象」に変える |
   | `docs/guide/write-rules/app/requirements/spec.md` | 書き終わりの確かめ方の「`overview.md`・`concept.md`・`scenarios.md` と食い違っていない」 | `concept.md` を外す |
-  | `docs/README.md` | 2 の mindmap の `concept.md` の行、3 のフォルダー構成の `concept.md` の行、5.1 の erDiagram の `CONCEPT` の関係と名前の表の行、5.1 の補足の「`concept.md` など」 | `concept.md` と `CONCEPT` の行を消す。補足の例は `scenarios.md` にする |
+  | `docs/README.md` | 2 の mindmap の `concept.md` の行、3 のフォルダー構成の `concept.md` の行、5.1 の erDiagram の `CONCEPT` の関係と名前の表の行、5.1 の補足の「`concept.md` など」 | `concept.md` と `CONCEPT` の行を消す。補足の例は `scenarios.md` にする。erDiagram に `OVERVIEW` と `SCENARIO` の関係は足さない ( `SCENARIO` は `FEATURE` との関係で残り、新しい関係は書類の仕組みを広げるため ) |
   | `docs/work/tasks.md` | T002 の備考の「`overview.md`・`concept.md`・`scenarios.md` を作る」 | `concept.md` を外す |
   | `docs/glossary.md` の「開発の用語」 | 「概念設計」の行、「要件定義」の意味の「概念設計」、「成果物」の意味の例の `concept.md` | 「概念設計」の行を消す。要件定義の意味から外す。成果物の例は `overview.md` にする |
   | `.claude/agents/reviewer.md` | ひな形をコピーせずに書く書類の一覧の `concept.md` | 外す |
@@ -142,7 +142,10 @@
   - 結果：同じことを2か所に書かずに済む。範囲外の理由は書類に残らない ( 要るときは開発者が `spec.md` に足す )。後の工程で `concept.md` を前提にした説明を書かないよう気をつける
 
 ## 依存ライブラリ・DB・権限の変更
-- なし ( 書類だけを変える )
+- 依存ライブラリ・DB スキーマ・権限の変更はない ( 書類だけを変える )
+- ファイルの削除がある。`docs/guide/work-safety.md` の「事前に確認が必要な操作」に当たるので、開発者の承認が要る
+  - 消すパス：`docs/app/requirements/concept.md`・`docs/guide/write-rules/app/requirements/concept.md`
+  - どちらも git で管理しているので、git の履歴から戻せる
 
 ## 用語集に足す言葉
 「コード上の名前」は、機能実装の -1 で決めるので空にする。
@@ -173,6 +176,7 @@
 - `spec.md` が決めていない動き ( F2-5・F2-7・F3-8・F3-10・F4-3 の後に戻る先、日時の表示の形 ) をシナリオに書くと、仕様にない動きを足すことになる。シナリオには書かない
 - `concept.md` を消すと、参照している箇所に直し漏れがあればリンク切れや食い違いが残る。V-4 の検索で確かめる
 - 直すファイルの多く ( 記載ルール・`docs/README.md`・`docs/work/tasks.md` の備考・`docs/glossary.md` の「開発の用語」・`.claude/agents/reviewer.md`・ADR ) と、ファイルの削除は、計画担当の「書いてよい範囲」の外にある。誰が直すかが決まらないと、成果物を書く作業に入れない ( 「確認したいこと」の1 )
+- ファイルの削除 ( `docs/app/requirements/concept.md`・`docs/guide/write-rules/app/requirements/concept.md`。git で戻せる ) は、開発者の承認が要る ( 「依存ライブラリ・DB・権限の変更」の節 )
 - 範囲外の理由は書類に残らない。後で理由が分からなくなるおそれがある。要るときは開発者が `spec.md` に足す
 - コードとビルドには影響しない
 
@@ -213,7 +217,7 @@
 | V-1 | `overview.md` の図が mermaid の mindmap で、根が「メモ」、枝が閲覧・操作・要素になっている。閲覧の葉が一覧・詳細になっている。画面 ( S番号 )・機能 ( F番号 )・細かい条件・目的・利用者を書いていない |
 | V-2 | `overview.md` の冒頭に、概念で示す書類であること ( 画面・機能・細かい条件は扱わない ) と、誰のため・何のためは `spec.md` の「目的」「対象」にあること ( `spec.md` へのリンク ) がある。`concept.md` へのリンクがない |
 | V-3 | `overview.md` の閲覧の枝が、`spec.md` の F1 ( 一覧 )・F3-1 ( 詳細 ) と合っている。操作の枝が、`spec.md` の F1〜F4 と食い違っていない ( F1〜F4 にない操作がない。破棄を葉にしていない )。要素の枝が、`spec.md` の「データ」の項目 ( 本文・作成日時・更新日時 ) と合っている |
-| V-4 | `docs/app/requirements/concept.md` と `docs/guide/write-rules/app/requirements/concept.md` がない。リポジトリの根で `grep -rn "concept\|概念設計" --exclude-dir=.git .` を実行し、見つかるのがこの計画・`docs/work/adr/T002_drop-concept.md`・報告 ( `docs/work/reports/T002_requirements.md` ) だけである。設計方針の「参照している箇所」の表の箇所が、すべて表のとおりに直っている |
+| V-4 | `docs/app/requirements/concept.md` と `docs/guide/write-rules/app/requirements/concept.md` がない。直しをコミットした後に、リポジトリの根で `git grep -n -i -e concept -e 概念設計` を実行し、見つかるのがこの計画・`docs/work/adr/T002_drop-concept.md`・報告 ( `docs/work/reports/T002_requirements.md` ) だけである。設計方針の「参照している箇所」の表の箇所が、すべて表のとおりに直っている |
 | V-5 | `docs/work/adr/T002_drop-concept.md` が、ADR のひな形の見出し ( 背景・決定・検討した他の案・結果 ) を持ち、状態が「提案中」になっている。検討した他の案が1つ以上あり、決定が背景に答えている |
 | V-6 | `scenarios.md` の各シナリオに、利用者・きっかけ・使う機能・操作の流れの表がそろっている。利用者が開発者本人になっている |
 | V-7 | `scenarios.md` の「使う機能」に F1〜F4 がすべてある。扱わない F番号があれば、シナリオの後に番号と理由がある |
@@ -234,7 +238,8 @@
   - `docs/guide/write-rules/app/requirements/overview.md`・`spec.md`、`docs/README.md`、`docs/work/tasks.md` の T002 の備考、`docs/glossary.md` の「開発の用語」、`.claude/agents/reviewer.md`、ADR `docs/work/adr/T002_drop-concept.md`
 
   計画担当の案は次のとおり。
-  - 削除は、進行役が `git rm` で行う
+  - 削除は、進行役が `git rm` で行う。ただし、削除は `CLAUDE.md` の進行役の6つの役目にない。そのため、削除の承認 ( 「依存ライブラリ・DB・権限の変更」の節 ) とあわせて、進行役が削除することにも開発者の許可が要る
+  - ADR は、計画担当が書く。`docs/guide/write-rules/work/adr.md` で「設計判断をした担当が書く」とされており、この判断を計画に書いたのは計画担当のため
   - そのほかは、この計画の承認で範囲を広げ、計画担当が成果物と一緒に直す。直しは「変更するファイル」の表の箇所に限る
-  - 承認の記録には、範囲を広げたことを書く
+  - 承認の記録には、範囲を広げたことと、進行役が削除することを書く。`.claude/agents/reviewer.md` を直すとレビュー担当の観点が変わるので、そのことも承認の記録に明示する
 
