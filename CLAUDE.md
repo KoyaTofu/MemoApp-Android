@@ -9,7 +9,7 @@
 - UI: Jetpack Compose + Material 3（版は Compose BOM で合わせる）
 - 画面遷移: Navigation 3
 - データ保存: Room 3（端末の中だけ。Room 2.x の書き方を使わない）
-- 設計: 画面ごとに ViewModel + UiState（StateFlow）、データは MemoRepository 1つ。ドメイン層は作らない
+- 設計: 画面ごとに ViewModel + UiState（StateFlow）、データは MemoRepository 1つ。ドメイン層（UseCase）は作らず、決まりは純粋な関数として MemoRules 1か所にまとめる（500行を超えそうなら UseCase に移る）
 - 依存性注入: 手動 DI（AppContainer 1つ）。Hilt・Koin は使わない
 - 非同期処理: コルーチン + Flow
 - SDK: minSdk 29、compileSdk・targetSdk 37
@@ -27,6 +27,7 @@ ToDo: ビルド・テスト・lint のコマンドが決まったら書く
 
 ## 4. フォルダ構成
 - `docs/product.md`: 何を作るか
+- `docs/architecture.md`: 全体の構成（層、パッケージ、データの持ち方、画面遷移の組み方、テスト）と、その理由
 - `docs/mockups/`: 画面のモックアップ（SVG）
 - `docs/prototype/`: 画面の移動を確かめる試作品（GitHub Pages で公開）
 
@@ -34,8 +35,9 @@ ToDo: アプリのコードを置いたら追記する
 
 ## 5. コードに関する決まり
 設計の方針・コーディング規約・テストの方針は `.claude/rules/` に置き、対象のファイルを扱うときだけ読み込まれるようにする。
-
-ToDo: 技術選定のあとに作る
+- `architecture.md`: 層と依存の向き、パッケージ、決まりの置き場所、名前の付け方
+- `new-apis.md`: Room 3 と Navigation 3 の今の書き方。`testing.md`: テストの決まり
+- 理由は `docs/architecture.md` に書く。
 
 ## 6. GitHub の運用
 - main ブランチへ直接 push しない。
