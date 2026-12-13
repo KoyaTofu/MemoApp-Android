@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemoApp 試作品（画面の移動）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+    background: #eeeeee; color: #222222;
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  }
+  .note { font-size: 13px; color: #666666; text-align: center; padding: 0 16px; }
+  .phone {
+    width: 360px; height: 720px; background: #ffffff;
+    border: 2px solid #555555; border-radius: 28px; overflow: hidden; position: relative;
+  }
+  @media (max-width: 420px) {
+    body { justify-content: flex-start; background: #ffffff; }
+    .note { display: none; }
+    .phone { width: 100vw; height: 100vh; height: 100dvh; border: none; border-radius: 0; }
+  }
+  .screen {
+    position: absolute; inset: 0; background: #ffffff; display: flex; flex-direction: column;
+    transition: transform 0.25s ease-out; transform: translateX(100%);
+  }
+  .screen.active { transform: translateX(0); }
+  .screen.behind { transform: translateX(-30%); }
+  .statusbar { height: 40px; padding: 14px 24px 0; font-size: 12px; color: #888888; }
+  .appbar {
+    height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 12px;
+    border-bottom: 1px solid #dddddd; flex-shrink: 0;
+  }
+  .appbar .title { font-size: 20px; font-weight: bold; flex: 1; padding-left: 4px; }
+  .appbar .spacer { flex: 1; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+  .icon-btn { width: 44px; height: 44px; border-radius: 22px; font-size: 22px; color: #555555; }
+  .icon-btn:active, .text-btn:active { background: #eeeeee; }
+  .text-btn { height: 36px; padding: 0 14px; border-radius: 18px; font-size: 16px; color: #555555; }
+  .text-btn.outlined { border: 1.5px solid #555555; color: #222222; }
+  .dots { display: inline-flex; flex-direction: column; gap: 3px; align-items: center; justify-content: center; }
+  .dots i { width: 5px; height: 5px; border-radius: 50%; background: #555555; display: block; }
+  .list { padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+  .card {
+    text-align: left; width: 100%; border: 1px solid #bbbbbb; border-radius: 8px; padding: 12px 14px;
+  }
+  .card:active { background: #f4f4f4; }
+  .card .body { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .date { font-size: 11px; color: #888888; margin-top: 6px; }
+  .fab {
+    position: absolute; right: 28px; bottom: 28px; width: 60px; height: 60px; border-radius: 16px;
+    border: 2px solid #555555; background: #ffffff; font-size: 32px; line-height: 1;
+  }
+  .fab:active { background: #eeeeee; }
+  .menu {
+    position: absolute; top: 96px; right: 12px; background: #ffffff; border: 1px solid #bbbbbb; border-radius: 8px;
+    min-width: 160px; padding: 6px 0; display: none; z-index: 10;
+  }
+  .menu.open { display: block; }
+  .menu button { width: 100%; text-align: left; padding: 12px 18px; font-size: 15px; }
+  .menu button:active { background: #eeeeee; }
+  .editor { flex: 1; padding: 20px 24px; font-size: 16px; line-height: 1.7; white-space: pre-wrap; }
+  .editor .placeholder { color: #aaaaaa; }
+  .caret { display: inline-block; width: 1.5px; height: 1.1em; background: #222222; vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .keyboard {
+    height: 280px; background: #eeeeee; border-top: 1px solid #cccccc; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; color: #888888; font-size: 15px;
+  }
+</style>
+</head>
+<body>
+<p class="note">MemoApp の画面の移動を確かめる試作品です。入力や削除は実際には行われません。</p>
+<div class="phone" id="phone">
+
+  <section class="screen active" id="list">
+    <div class="statusbar">9:41</div>
+    <div class="appbar">
+      <span class="title">MemoApp</span>
+      <button class="icon-btn dots" id="menu-btn" aria-label="メニュー"><i></i><i></i><i></i></button>
+    </div>
+    <div class="list" id="memo-list"></div>
+    <button class="fab" id="add-btn" aria-label="作成">＋</button>
+    <div class="menu" id="menu"><button id="open-trash">ゴミ箱</button></div>
+  </section>
+
+  <section class="screen" id="edit">
+    <div class="statusbar">9:41</div>
+    <div class="appbar">
+      <button class="icon-btn" data-back aria-label="戻る">←</button>
+      <span class="spacer"></span>
+      <button class="text-btn" data-back>削除</button>
+      <button class="text-btn outlined" data-back>保存</button>
+    </div>
+    <div class="editor" id="editor"></div>
+    <div class="keyboard" id="keyboard">キーボード</div>
+  </section>
+
+  <section class="screen" id="trash">
+    <div class="statusbar">9:41</div>
+    <div class="appbar">
+      <button class="icon-btn" data-back aria-label="戻る">←</button>
+      <span class="title">ゴミ箱</span>
+    </div>
+    <div class="list" id="trash-list"></div>
+  </section>
+
+</div>
+<script>
+  const memos = [
+    { body: "駅前の新しいカフェ、平日の朝なら空いてるかも。作業場所の候補にする。電源あるか次に行ったとき確認", date: "2026/12/13 09:15" },
+    { body: "牛乳、卵、食パン", date: "2026/12/12 18:40" },
+    { body: "歯医者 03-1234-5678", date: "2026/12/10 12:02" },
+    { body: "メモアプリの案：ゴミ箱は7日で自動削除。一覧はスワイプで削除。編集画面は保存ボタンあり", date: "2026/12/08 21:30" },
+  ];
+  const trashed = [
+    { body: "来週の会議の資料、先に目次だけ作っておく", date: "2026/12/13 10:02" },
+    { body: "電池、ゴミ袋", date: "2026/12/11 19:10" },
+    { body: "美容院 12/9 14:00", date: "2026/12/09 15:30" },
+  ];
+
+  function card(memo, onClick) {
+    const el = document.createElement("button");
+    el.className = "card";
+    const body = document.createElement("div");
+    body.className = "body";
+    body.textContent = memo.body;
+    const date = document.createElement("div");
+    date.className = "date";
+    date.textContent = memo.date;
+    el.append(body, date);
+    if (onClick) el.addEventListener("click", onClick); else el.disabled = true;
+    return el;
+  }
+
+  const list = document.getElementById("list");
+  const screens = { list, edit: document.getElementById("edit"), trash: document.getElementById("trash") };
+  let current = "list";
+
+  function show(name) {
+    if (name === current) return;
+    const goingBack = name === "list";
+    const from = screens[current], to = screens[name];
+    if (goingBack) {
+      to.classList.add("active"); to.classList.remove("behind");
+      from.classList.remove("active");
+    } else {
+      to.classList.add("active");
+      from.classList.add("behind");
+    }
+    current = name;
+    menu.classList.remove("open");
+  }
+
+  const editor = document.getElementById("editor");
+  const keyboard = document.getElementById("keyboard");
+  function openEditor(memo) {
+    editor.replaceChildren();
+    if (memo) {
+      editor.append(document.createTextNode(memo.body));
+      keyboard.style.display = "none";
+    } else {
+      const caret = document.createElement("span");
+      caret.className = "caret";
+      editor.append(caret);
+      keyboard.style.display = "";
+    }
+    show("edit");
+  }
+
+  const memoList = document.getElementById("memo-list");
+  memos.forEach(m => memoList.append(card(m, () => openEditor(m))));
+  const trashList = document.getElementById("trash-list");
+  trashed.forEach(m => trashList.append(card(m, null)));
+
+  const menu = document.getElementById("menu");
+  document.getElementById("menu-btn").addEventListener("click", e => { e.stopPropagation(); menu.classList.toggle("open"); });
+  document.addEventListener("click", () => menu.classList.remove("open"));
+  document.getElementById("open-trash").addEventListener("click", () => show("trash"));
+  document.getElementById("add-btn").addEventListener("click", () => openEditor(null));
+  document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => show("list")));
+</script>
+</body>
+</html>

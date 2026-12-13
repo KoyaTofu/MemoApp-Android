@@ -60,6 +60,8 @@
 
 ### 画面イメージ
 
+画面の移動を操作して確かめる試作品：https://koyatofu.github.io/MemoApp-Android/prototype/ （画面の移動だけ。入力や削除は行われない）
+
 ![画面のつながり](mockups/flow.svg)
 
 | 一覧画面 | 編集画面 | ゴミ箱画面 |
