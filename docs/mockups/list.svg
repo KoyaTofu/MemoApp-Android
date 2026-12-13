@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="720" viewBox="0 0 360 720" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic UI','Meiryo',sans-serif">
+  <title>一覧画面</title>
+  <rect x="1" y="1" width="358" height="718" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+  <text x="24" y="34" font-size="12" fill="#888888">9:41</text>
+  <line x1="1" y1="104" x2="359" y2="104" stroke="#dddddd"/>
+  <text x="24" y="84" font-size="20" font-weight="bold" fill="#222222">MemoApp</text>
+  <g fill="#555555">
+    <circle cx="326" cy="68" r="2.5"/>
+    <circle cx="326" cy="77" r="2.5"/>
+    <circle cx="326" cy="86" r="2.5"/>
+  </g>
+
+  <g font-size="15" fill="#222222">
+    <rect x="16" y="120" width="328" height="64" rx="8" fill="#ffffff" stroke="#bbbbbb"/>
+    <text x="30" y="146">駅前の新しいカフェ、平日の朝なら空…</text>
+    <text x="30" y="170" font-size="11" fill="#888888">2026/12/13 09:15</text>
+
+    <rect x="16" y="196" width="328" height="64" rx="8" fill="#ffffff" stroke="#bbbbbb"/>
+    <text x="30" y="222">牛乳、卵、食パン</text>
+    <text x="30" y="246" font-size="11" fill="#888888">2026/12/12 18:40</text>
+
+    <rect x="16" y="272" width="328" height="64" rx="8" fill="#ffffff" stroke="#bbbbbb"/>
+    <text x="30" y="298">歯医者 03-1234-5678</text>
+    <text x="30" y="322" font-size="11" fill="#888888">2026/12/10 12:02</text>
+
+    <rect x="16" y="348" width="328" height="64" rx="8" fill="#ffffff" stroke="#bbbbbb"/>
+    <text x="30" y="374">メモアプリの案：ゴミ箱は7日で自動…</text>
+    <text x="30" y="398" font-size="11" fill="#888888">2026/12/08 21:30</text>
+  </g>
+
+  <rect x="272" y="632" width="60" height="60" rx="16" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+  <text x="302" y="672" font-size="32" fill="#222222" text-anchor="middle">＋</text>
+</svg>

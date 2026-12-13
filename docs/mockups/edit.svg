@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="720" viewBox="0 0 360 720" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic UI','Meiryo',sans-serif">
+  <title>編集画面</title>
+  <rect x="1" y="1" width="358" height="718" rx="28" fill="#ffffff" stroke="#555555" stroke-width="2"/>
+  <text x="24" y="34" font-size="12" fill="#888888">9:41</text>
+  <line x1="1" y1="104" x2="359" y2="104" stroke="#dddddd"/>
+  <text x="32" y="84" font-size="22" fill="#555555" text-anchor="middle">←</text>
+  <text x="236" y="83" font-size="16" fill="#555555" text-anchor="middle">削除</text>
+  <rect x="270" y="62" width="70" height="32" rx="16" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+  <text x="305" y="83" font-size="16" fill="#222222" text-anchor="middle">保存</text>
+
+  <g font-size="16" fill="#222222">
+    <text x="24" y="140">駅前の新しいカフェ、平日の朝なら</text>
+    <text x="24" y="166">空いてるかも。作業場所の候補にす</text>
+    <text x="24" y="192">る。電源あるか次に行ったとき確認</text>
+  </g>
+  <line x1="300" y1="176" x2="300" y2="198" stroke="#222222" stroke-width="1.5"/>
+
+  <path d="M 1 440 L 359 440 L 359 692 Q 359 718 333 718 L 27 718 Q 1 718 1 692 Z" fill="#eeeeee" stroke="#555555" stroke-width="2"/>
+  <text x="180" y="585" font-size="15" fill="#888888" text-anchor="middle">キーボード</text>
+</svg>
