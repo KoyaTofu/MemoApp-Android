@@ -5,7 +5,22 @@
 何を作るか（機能・画面・作らないもの）は `docs/product.md` に書いてある。
 
 ## 2. 技術スタック
-ToDo: 技術選定が済んだら書く
+- 言語: Kotlin
+- UI: Jetpack Compose + Material 3（版は Compose BOM で合わせる）
+- 画面遷移: Navigation 3
+- データ保存: Room 3（端末の中だけ。Room 2.x の書き方を使わない）
+- 設計: 画面ごとに ViewModel + UiState（StateFlow）、データは MemoRepository 1つ。ドメイン層は作らない
+- 依存性注入: 手動 DI（AppContainer 1つ）。Hilt・Koin は使わない
+- 非同期処理: コルーチン + Flow
+- SDK: minSdk 29、compileSdk・targetSdk 37
+- ビルド: Kotlin DSL、version catalog（版は libs.versions.toml にだけ書く）、:app だけ、KSP。デバッグ版だけ
+- テスト: JUnit4 + kotlinx-coroutines-test。現在時刻は Clock で差し替える
+- lint・整形: Android Lint + ktlint
+- 自動削除: アプリを開いたときに、削除から7日たったメモを消す（WorkManager は使わない）
+- 自動バックアップ: 切る
+- CI: GitHub Actions（プルリクエストのたびにビルド・テスト・lint）
+
+詳しい理由は `docs/tech-stack.md` を見る。
 
 ## 3. よく使うコマンド
 ToDo: ビルド・テスト・lint のコマンドが決まったら書く

@@ -1,6 +1,6 @@
 # 計画: MemoApp の技術選定
 
-- 状態: 計画中
+- 状態: 検証済み（2026-12-13）
 - 作成: planner（2026-12-13）。統括が保存した。
 - 版の番号は、2026-12-13 に公式ページで確かめたもの。
 
@@ -37,7 +37,7 @@ docs/product.md の最初の版（F1〜F5、3つの画面、端末内だけで�
 - 複数モジュール、ドメイン層、Hilt（上の理由）
 - 多言語対応（文字列は strings.xml にまとめるが、日本語だけ）
 - クラッシュ報告・利用状況の収集（利用者は1人）
-- CI（GitHub Actions）（最初の版では不要と考える → 6）
+- （CI は開発者の決定で使うことになった → 「6. 開発者の決定」）
 
 ### 注意点
 - Navigation 3 と Room 3 は新しいので、AI が古い書き方をしやすい。Room 3 は名前が変わっている（例: @TypeConverter → @ColumnTypeConverter）。実装の前に公式ドキュメントで今の API を確かめ、決まりは .claude/rules に書く。
@@ -88,7 +88,20 @@ docs/product.md の最初の版（F1〜F5、3つの画面、端末内だけで�
 8. （次の作業）プロジェクトを Android Studio の「Empty Activity」ひな形で作ってから AI が直すか、AI がファイルを全部書くか
 9. 「3. よく使うコマンド」は、プロジェクトを作る作業で、動くと確かめてから書く、でよいか
 
-## 6. 情報源（2026-12-13 に確認）
+## 6. 開発者の決定（2026-12-13）
+2 のおすすめを承認。5 の質問への答えは次のとおり。これが 2 の表より優先する。
+
+1. minSdk: **29**（開発者の端末が Android 10）。compileSdk・targetSdk は 37。
+2. データ保存: **Room 3.0**
+3. 7日の自動削除: **案 A**（アプリを開いたときに消す。WorkManager は使わない）
+4. 自動バックアップ: **切る**
+5. アプリの入れ方: **デバッグ版だけ**で始める（USB 接続。Android 10 は無線デバッグが使えない）。リリース版・署名の鍵は作らない。必要になったら足す。
+6. lint・整形: **Android Lint + ktlint**。ktlint が AGP 9 で動かなければ、そのとき開発者に相談して Android Lint だけで始める。
+7. CI: **GitHub Actions を使う**。PR のたびにビルド・テスト・lint を回す。作るのは「プロジェクトの作成」の作業。
+8. プロジェクトの作り方（次の作業）: **開発者が Android Studio のひな形で作り、AI が直す**。
+9. 「3. よく使うコマンド」: プロジェクトの作成の作業で、動くと確かめてから書く。
+
+## 7. 情報源（2026-12-13 に確認）
 - AGP 9.5 リリースノート: https://developer.android.com/build/releases/gradle-plugin
 - AGP 9.0 リリースノート: https://developer.android.com/build/releases/agp-9-0-0-release-notes
 - Android 17 の公開: https://developer.android.com/blog/posts/android-17-is-here
