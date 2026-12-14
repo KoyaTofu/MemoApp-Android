@@ -7,7 +7,7 @@ paths:
 # 新しい API の決まり（Room 3 と Navigation 3）
 
 Room 3 と Navigation 3 は新しく、前の版の書き方が混ざりやすい。
-書く前に、公式ドキュメント（docs/architecture.md の情報源）で今の API を確かめる。分からなければ推測で書かずに止めて統括に返す。
+書く前に、公式ドキュメント（docs/architecture.md の情報源）で今の API を確かめる。分からなければ推測で書かずに止めて開発者に確認する。
 版の番号は `gradle/libs.versions.toml` にだけ書く。
 
 ## Room 3
