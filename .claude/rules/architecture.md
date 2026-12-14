@@ -7,6 +7,7 @@ paths:
 ## 層と依存の向き
 - ui（Composable・ViewModel・UiState）、data（Room と MemoRepository）、rules（MemoRules）、アプリの組み立て（MemoApplication・AppContainer・MainActivity）。
 - 依存は ui → data、ui → rules、data → rules だけ。逆向きは禁止。rules は純粋な Kotlin と java.time だけを使う。
+- アプリの組み立て（MemoApplication・AppContainer・MainActivity）は、ui・data・rules のどれを使ってもよい。ui のうち `ui/navigation` だけは、AppContainer を引数で受け取ってよい。
 - Composable は MemoRepository に直接触らない。ViewModel は Context を持たない。
 - 画面に出す文字列は strings.xml の ID（`@StringRes` の Int）で UiState に入れる。
 

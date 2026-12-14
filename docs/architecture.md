@@ -14,7 +14,7 @@
 4. SQLite のドライバーは AndroidSQLiteDriver（端末に入っている SQLite）。
 5. Clock は java.time.Clock。
 6. 自動削除は、アプリが前面に出るたび（MainActivity.onStart）に行う。
-7. 失敗は Snackbar で知らせ、画面に残る。テスト名は日本語。
+12. 失敗は Snackbar で知らせ、画面に残る。テスト名は日本語。
 
 ## 後の作業で決めること
 **画面の詳細は後の作業で決める。** 次のことは、この文書には書かない。
@@ -40,7 +40,7 @@
     └── theme/       … ひな形のまま
 ```
 
-依存の向き: ui は data と rules を使い、data は rules を使う。rules は何にも依存しない。逆向き（data → ui、rules → data・ui）は禁止。
+依存の向き: ui は data と rules を使い、data は rules を使う。rules は何にも依存しない。逆向き（data → ui、rules → data・ui）は禁止。アプリの組み立て（MemoApplication・AppContainer・MainActivity）は、どの層を使ってもよい。ui のうち `ui/navigation` だけは、AppContainer を引数で受け取ってよい。
 
 ## 1. ドメイン層（決まりの置き場所）
 - 決めたこと: 案 C。このアプリの決まりを、Android にも Room にも頼らない純粋な関数として `rules/MemoRules.kt` の 1 ファイルにまとめる。UseCase のクラスと層は作らない。
@@ -64,6 +64,7 @@
   - data 層: Room（Entity・DAO・Database）と MemoRepository。
   - アプリの組み立て: MemoApplication、AppContainer、MainActivity。
   - 依存の向きは、ui → data、ui → rules、data → rules。逆向きは禁止。data は ui を知らない。rules は何にも依存しない。
+  - アプリの組み立ては、どの層を使ってもよい。ui のうち `ui/navigation` だけは、AppContainer を引数で受け取ってよい。
   - ViewModel は Context を持たない。画面に出す文字列は strings.xml の ID（`@StringRes` の Int）で UiState に入れる。
 - 理由: 公式ガイドの形（ui 層と data 層）に合わせると、AI が迷わない。ViewModel が Context を持たなければ、端末なしでテストできる。
 - 選ばなかった候補:
@@ -130,7 +131,7 @@
   - 自動削除は、アプリが前面に出るたび（`MainActivity.onStart`）に MemoRepository を通して行う。何度行っても結果は同じ。
 - 理由:
   - java.time.Clock は minSdk 29 でそのまま使え、テストで `Clock.fixed`・`Clock.offset` を使って「7日たった状態」を作れる。
-  - onStart なら、アプリを裏に置いたまま日がたっても、前面に戻したときに消える。
+  - onStart なら、アプリを裏に置いたまま日がたっても、前面に戻したときに自動削除される。
 - 選ばなかった候補:
   - kotlin.time.Clock: Kotlin の標準にもあるが、java.time.Clock で足りる。2 種類を混ぜない。
   - Application.onCreate で行う: プロセスが残っていると、何日たっても行われないことがある。

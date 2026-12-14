@@ -16,7 +16,7 @@
 - ビルド: Kotlin DSL、version catalog（版は libs.versions.toml にだけ書く）、:app だけ、KSP。デバッグ版だけ
 - テスト: JUnit4 + kotlinx-coroutines-test。現在時刻は Clock で差し替える
 - lint・整形: Android Lint + ktlint
-- 自動削除: アプリを開いたときに、削除から7日たったメモを消す（WorkManager は使わない）
+- 自動削除: アプリが前面に出るたびに、削除から7日たったメモを消す（WorkManager は使わない）
 - 自動バックアップ: 切る
 - CI: GitHub Actions（プルリクエストのたびにビルド・テスト・lint）
 
