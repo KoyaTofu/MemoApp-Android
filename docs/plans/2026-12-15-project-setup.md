@@ -1,6 +1,6 @@
 # 計画: プロジェクトの作成（ひな形を整える）
 
-- 状態: 計画中
+- 状態: 検証済み（2026-12-15。verifier 2 回目で合格。CI と開発者の確認は PR のあと）
 - 作成: メインエージェント（2026-12-15）
 - もとにするもの: 開発者が push したひな形（ブランチ `project-template`、コミット 590e712）、docs/tech-stack.md、docs/architecture.md
 
@@ -62,5 +62,45 @@ Android Studio のひな形を、技術選定（docs/tech-stack.md）とアー�
 2. **ktlint の整形の流儀**: `android_studio`（Android Studio の整形と同じ。おすすめ）か、`ktlint_official`（ktlint の推奨。少し厳しい）か。
 3. **Android Studio の版と「Make Project」**: Rabbit 3 に更新したか、「Make Project」が通ったか（ひな形のときの結果）。
 
+## 開発者の決定（2026-12-15）
+1. 部品はまとめて入れる。
+2. ktlint の流儀は `ktlint_official`。
+3. Android Studio は最新。ひな形はビルドでき、A73 で「Hello Android!」が出た（2026-12-14）。
+
 ## 8. 作業の記録
-（作業のときに書く）
+### 版（2026-12-15 に maven-metadata.xml で調べた最新の安定版）
+| 部品 | 版 |
+|---|---|
+| AGP | 9.5.3 |
+| Gradle（wrapper） | 9.9.4（9.6.0 から上げた。sha256 を wrapper に書いた） |
+| Kotlin（Compose Compiler・serialization プラグイン） | 2.5.0 |
+| KSP | 2.3.15 |
+| core-ktx | 1.19.1 |
+| activity-compose | 1.13.0 |
+| lifecycle（runtime-ktx・runtime-compose・viewmodel-compose・viewmodel-navigation3） | 2.11.1 |
+| Compose BOM | 2026.12.00 |
+| Room 3（room3-runtime・room3-compiler） | 3.0.3 |
+| sqlite-framework | 2.7.1 |
+| Navigation 3（runtime・ui） | 1.2.2 |
+| kotlinx-serialization-core | 1.13.0 |
+| kotlinx-coroutines-test | 1.11.0 |
+| JUnit4 | 4.13.2 |
+| androidx.test.ext:junit | 1.3.0 |
+| espresso-core | 3.7.0 |
+| Spotless（ktlint の組み込み） | 8.12.0 |
+| ktlint | 1.8.0 |
+
+GitHub Actions: actions/checkout v7、actions/setup-java v6（temurin 21）、gradle/actions/setup-gradle v6、actions/upload-artifact v7（2026-12-15 の最新のメジャー版）。
+
+### 計画から外れた点・作業中に決めたこと
+1. **compileSdk を 37.2 にした**（`release(37) { minorApiLevel = 2 }`）。Compose BOM 2026.12.00 の部品が「compileSdk 37.1 以上」を求め、37.0 ではビルドが止まった（checkDebugAarMetadata）。API 37 の小改訂で、targetSdk 37・minSdk 29 は変えていない。37.2 は今の安定版の最新。
+2. **ひな形のコードを ktlint で整形した**（`spotlessApply`）。`MainActivity.kt`、`ui/theme/*.kt`、`app/build.gradle.kts` など。動きは変えていない。サンプルのテスト 2 つは、ktlint_official が `import org.junit.Assert.*`（ワイルドカード）を禁じるので、`assertEquals` を名指しする import に直した。テストの中身は変えていない。
+3. 組み込み方は **Spotless** を選んだ（AGP 9・Gradle 9.9.4 の configuration cache で動いた）。ktlint の確認のコマンドは `spotlessCheck`。
+4. **settings.gradle.kts の foojay（JDK を自動で取ってくるプラグイン）を外した**。3 の 3（JDK のダウンロードを要らなくする）と、完了条件 3（版の番号は libs.versions.toml にだけ）に合わせるため。verifier の 1 回目の検証で見つかった。JDK 21 は Android Studio・CI・この作業環境のどれにもある。
+5. Android Lint の警告（エラーではない）が 9 件残る。ひな形の使っていない色 7 件（UnusedResources）、Activity の label の重複 1 件（RedundantLabel）、Android 11 以下向けの `fullBackupContent` がない 1 件（DataExtractionRules）。最後のものは、`allowBackup="false"` が Android 11 以下でバックアップをすべて止めるので、計画どおり `backup_rules.xml` は作らない。前の 2 つはひな形の後片付けとして、実装の作業で扱う。
+
+### この作業環境での確認（2026-12-15）
+- `./gradlew spotlessCheck lintDebug testDebugUnitTest assembleDebug`: 終了コード 0（BUILD SUCCESSFUL、単体テスト 1 件成功、`app-debug.apk` ができた）。
+- `./gradlew spotlessApply`: 終了コード 0（整形済みなので差分なし）。
+- Windows の `.\gradlew.bat` は、この作業環境では動かせない。開発者の確認（完了条件 11）のときに PowerShell で 1 回走らせてもらう。
+- 負のケース: `MainActivity.kt` の末尾に `fun  broken( ) {val x=1}` を足すと `spotlessCheck` が終了コード 1（format violations）。元に戻すと 0。

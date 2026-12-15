@@ -23,7 +23,15 @@
 詳しい理由は `docs/tech-stack.md` を見る。
 
 ## 3. よく使うコマンド
-ToDo: ビルド・テスト・lint のコマンドが決まったら書く
+リポジトリの一番上で実行する。Windows は PowerShell で `.\gradlew.bat`、Linux・macOS は `./gradlew` を使う（以下は Linux の書き方）。
+- 整形の確認（ktlint）: `./gradlew spotlessCheck`
+- 整形を直す: `./gradlew spotlessApply`
+- Android Lint: `./gradlew lintDebug`
+- 単体テスト: `./gradlew testDebugUnitTest`
+- ビルド（デバッグ版）: `./gradlew assembleDebug`
+- CI と同じ確認をまとめて: `./gradlew spotlessCheck lintDebug testDebugUnitTest assembleDebug`
+
+実機の接続（Wi-Fi デバッグ）は `docs/dev-setup.md` を見る。
 
 ## 4. フォルダ構成
 - `docs/product.md`: 何を作るか
